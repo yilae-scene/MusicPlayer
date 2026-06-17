@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    height: 100vh;
+    background-image: linear-gradient(
+            0deg, rgba(247, 247, 247) 23.8%,
+            rgba(253, 221, 221) 92%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.player_Container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    box-shadow: -10px 10px 20px 0 rgba(0, 0, 0, 0.6);
+    border-radius: 10px;
+    position: relative;
+}
+
+h1 {
+    margin-top: 10px
+}
+
+.music-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin-top: 20px;
+    width: 60%;
+    height: 70px;
+    padding: 10px 0;
+    background-color: rgba(247, 247, 247, 0.6);
+    border-radius: 150px 15px 0 0;
+    transform:translateY(100%);
+    transition: transform 0.4s ease-in-out;
+}
+.player_Container.play .music-info {
+    transform: translateY(0%);
+}
+.music_img-controls-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 400px;
+    height: 100px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px 0 rgba(252, 169, 169, 0.6);
+    position: relative;
+    cursor: pointer;
+}
+.music_img-controls-container.play img{
+    animation-play-state:running;
+}
+.music_img-controls-container::after {
+    content: "";
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    background-color: blanchedalmond;
+    border-radius: 50%;
+    top: 16px;
+    left: 40px;
+}
+
+.music_img-controls-container img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    position: absolute;
+    top: -20px;
+    left: 5px;
+    object-fit: cover;
+    box-shadow: 10px 10px 10px 0 rgba(111, 111, 169, 0.6);
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+    transform-style: preserve-3d;
+
+    /* 2. Forces anti-aliasing on the circular edge */
+    outline: 1px solid transparent;
+    animation: rotate 8s linear infinite;
+    animation-play-state:paused;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.music_controls {
+    display: flex;
+    gap: 10px;
+    width: 50%;
+    height: 100%;
+    margin: 0 0 0 100px;
+    justify-content: space-evenly;
+    align-items: center;
+    background: #fff;
+    border-radius: 15px;
+}
+
+.action-btn {
+    border: none;
+    border-radius: 10px;
+    color: lightblue;
+    background: none;
+    padding: 10px;
+}
+
+.action-btn i {
+    filter: drop-shadow(5px 5px 5px rgba(111, 111, 169, 0.6));
+}
+
+.action-btn:hover {
+    color: darkgrey;
+    cursor: pointer;
+}
+
+.action-btn-big {
+    font-size: 30px;
+}
+#progress_container{
+    background: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    margin:10px 0;
+    height:4px;
+    width:90%;
+}
+
+#progress_bar{
+    background: #5b0e4e;
+    border-radius: 5px;
+    height:inherit;
+    width:0%;
+    transition: width 0.4s linear;
+}
